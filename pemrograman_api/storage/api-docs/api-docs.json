@@ -1,0 +1,338 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Mahasiswa",
+        "description": "Dokumentasi API untuk data mahasiswa",
+        "version": "1.0"
+    },
+    "paths": {
+        "/api/mahasiswa": {
+            "get": {
+                "tags": [
+                    "Mahasiswa"
+                ],
+                "summary": "Ambil semua data mahasiswa",
+                "operationId": "5cd79af38ea07283ea41db31685fdadb",
+                "responses": {
+                    "200": {
+                        "description": "Daftar mahasiswa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Mahasiswa"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Mahasiswa"
+                ],
+                "summary": "Tambah mahasiswa baru",
+                "operationId": "2b325793b6d9bd67deb73fd27727cae1",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nim",
+                                    "nama",
+                                    "jenis_kelamin",
+                                    "alamat",
+                                    "tanggal_lahir",
+                                    "program_studi",
+                                    "angkatan",
+                                    "email",
+                                    "status",
+                                    "agama",
+                                    "hobi"
+                                ],
+                                "properties": {
+                                    "nim": {
+                                        "type": "string"
+                                    },
+                                    "nama": {
+                                        "type": "string"
+                                    },
+                                    "jenis_kelamin": {
+                                        "type": "string"
+                                    },
+                                    "alamat": {
+                                        "type": "string"
+                                    },
+                                    "tanggal_lahir": {
+                                        "type": "string"
+                                    },
+                                    "program_studi": {
+                                        "type": "string"
+                                    },
+                                    "angkatan": {
+                                        "type": "integer"
+                                    },
+                                    "email": {
+                                        "type": "string"
+                                    },
+                                    "status": {
+                                        "type": "string"
+                                    },
+                                    "agama": {
+                                        "type": "string"
+                                    },
+                                    "hobi": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Mahasiswa berhasil ditambahkan"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                }
+            }
+        },
+        "/api/mahasiswa/id/{id}": {
+            "get": {
+                "tags": [
+                    "Mahasiswa"
+                ],
+                "summary": "Ambil data mahasiswa berdasarkan ID",
+                "operationId": "43ea16d0b2c1b3eb1839647430aa7fcf",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Mahasiswa ditemukan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Mahasiswa"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Data tidak ditemukan"
+                    }
+                }
+            }
+        },
+        "/api/mahasiswa/{nim}": {
+            "get": {
+                "tags": [
+                    "Mahasiswa"
+                ],
+                "summary": "Ambil data mahasiswa berdasarkan NIM",
+                "operationId": "a47cfbabfdfaa82b558658d1f48d5c6b",
+                "parameters": [
+                    {
+                        "name": "nim",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data ditemukan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Mahasiswa"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Data tidak ditemukan"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Mahasiswa"
+                ],
+                "summary": "Hapus data mahasiswa berdasarkan NIM",
+                "operationId": "cfe5c5c2d881e3118c8f32d761b9b581",
+                "parameters": [
+                    {
+                        "name": "nim",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data berhasil dihapus"
+                    },
+                    "404": {
+                        "description": "Data tidak ditemukan"
+                    }
+                }
+            }
+        },
+        "/api/mahasiswa/{id}": {
+            "put": {
+                "tags": [
+                    "Mahasiswa"
+                ],
+                "summary": "Update data mahasiswa",
+                "operationId": "09000b1b4250504e890bf4b52ce4e195",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "nama": {
+                                        "type": "string"
+                                    },
+                                    "nim": {
+                                        "type": "string"
+                                    },
+                                    "email": {
+                                        "type": "string"
+                                    },
+                                    "status": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil diperbarui"
+                    },
+                    "404": {
+                        "description": "Data tidak ditemukan"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Mahasiswa": {
+                "required": [
+                    "nim",
+                    "nama",
+                    "jenis_kelamin",
+                    "alamat",
+                    "tanggal_lahir",
+                    "program_studi",
+                    "angkatan",
+                    "email",
+                    "status",
+                    "agama",
+                    "hobi"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "nim": {
+                        "type": "string",
+                        "example": "22010001"
+                    },
+                    "nama": {
+                        "type": "string",
+                        "example": "Rina"
+                    },
+                    "jenis_kelamin": {
+                        "type": "string",
+                        "example": "P"
+                    },
+                    "alamat": {
+                        "type": "string",
+                        "example": "Jl. Merdeka"
+                    },
+                    "tanggal_lahir": {
+                        "type": "string",
+                        "example": "2002-04-10"
+                    },
+                    "program_studi": {
+                        "type": "string",
+                        "example": "Informatika"
+                    },
+                    "angkatan": {
+                        "type": "integer",
+                        "example": 2022
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "rina@mail.com"
+                    },
+                    "status": {
+                        "type": "string",
+                        "example": "aktif"
+                    },
+                    "agama": {
+                        "type": "string",
+                        "example": "Islam"
+                    },
+                    "hobi": {
+                        "type": "string",
+                        "example": "Membaca"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Mahasiswa",
+            "description": "Operasi CRUD data mahasiswa"
+        }
+    ]
+}
